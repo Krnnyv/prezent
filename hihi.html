@@ -1,99 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <title>Valentine 💘</title>
-    <style>
-        body {
-            font-family: Cambria, serif;
-            background-color: #ffe6f0;
-            text-align: center;
-            margin-top: 50px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walentynka 💘</title>
 
-        h1 {
-            font-size: 40px;
-            color: #d63384;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        #catGif, #bearsGif {
-            width: 250px;
-            margin: 20px 0;
-        }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: radial-gradient(circle at top, #ffd1dc, #ffb2c5);
+      color: #000;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
 
-        .buttons {
-            margin-top: 30px;
-        }
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 40px 60px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 40px rgba(255, 105, 135, 0.4);
+    }
 
-        button {
-            font-family: Cambria, serif;
-            font-size: 20px;
-            padding: 12px 25px;
-            margin: 10px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
+    .hero h1,
+    .message {
+      font-size: clamp(3rem, 7vw, 5rem);
+      margin-bottom: 40px;
+      text-shadow: 0 0 15px rgba(255, 0, 80, 0.4);
+    }
 
-        #yesBtn {
-            background-color: #ff4d88;
-            color: white;
-            transition: transform 0.2s;
-        }
+    .message {
+      display: none;
+    }
 
-        #noBtn {
-            background-color: #cccccc;
-        }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
 
-        #loveMessage {
-            display: none;
-            font-size: 42px;
-            color: #d63384;
-            margin-top: 30px;
-        }
-    </style>
+    button {
+      padding: 16px 36px;
+      border-radius: 40px;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      background: white;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: "Times New Roman", Times, serif;
+      box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
+    }
+
+    button:hover {
+      box-shadow: 0 12px 30px rgba(255, 0, 80, 0.45);
+    }
+
+    /* SERCA */
+    .heart {
+      position: absolute;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* RÓŻE */
+    .rose {
+      position: absolute;
+      animation: floatUpSlow 10s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatUpSlow {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <h1 id="question">Will you be my Valentine? 💌</h1>
-
-    <!-- GIF z kotkiem -->
-    <img id="catGif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cute cat">
+  <div class="hero">
+    <h1 id="question">Zostaniesz moją walentynką?</h1>
 
     <div class="buttons" id="buttons">
-        <button id="yesBtn">Yes 💖</button>
-        <button id="noBtn">No 💔</button>
+      <button id="btnMain">tak</button>
+      <button id="btnGrow">nie</button>
     </div>
 
-    <!-- Napis + misie -->
-    <div id="loveMessage">
-        Kocham cię słoneczko 💕
-        <br><br>
-        <img id="bearsGif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="kissing bears">
+    <div class="message" id="message">
+      kocham cię kacperku 💖
     </div>
+  </div>
 
-    <script>
-        let scale = 1;
-        const yesBtn = document.getElementById("yesBtn");
-        const noBtn = document.getElementById("noBtn");
+  <script>
+    const mainBtn = document.getElementById('btnMain');
+    const growBtn = document.getElementById('btnGrow');
+    const question = document.getElementById('question');
+    const buttons = document.getElementById('buttons');
+    const message = document.getElementById('message');
 
-        const question = document.getElementById("question");
-        const buttons = document.getElementById("buttons");
-        const catGif = document.getElementById("catGif");
-        const loveMessage = document.getElementById("loveMessage");
+    let scale = 1;
 
-        noBtn.addEventListener("click", () => {
-            scale += 0.2;
-            yesBtn.style.transform = `scale(${scale})`;
-        });
+    // KLIK "NIE" — TAK ROŚNIE
+    growBtn.addEventListener('click', () => {
+      scale += 0.35;
+      mainBtn.style.transform = `scale(${scale})`;
+    });
 
-        yesBtn.addEventListener("click", () => {
-            question.style.display = "none";
-            buttons.style.display = "none";
-            catGif.style.display = "none";
-            loveMessage.style.display = "block";
-        });
-    </script>
+    // KLIK "TAK"
+    mainBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      buttons.style.display = 'none';
+      message.style.display = 'block';
+    });
+
+    // SERDUSZKA
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    // RÓŻE
+    function createRose() {
+      const rose = document.createElement('div');
+      rose.className = 'rose';
+      rose.textContent = '🌹';
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.fontSize = (20 + Math.random() * 30) + 'px';
+      rose.style.animationDuration = (8 + Math.random() * 6) + 's';
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 14000);
+    }
+
+    setInterval(createHeart, 350);
+    setInterval(createRose, 900);
+  </script>
 
 </body>
 </html>
